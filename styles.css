@@ -1,13 +1,13 @@
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  --forest-dark: #0c2a21;
-  --forest: #123a2d;
-  --sage: #c4db9b;
-  --gold: #e7bd63;
-  --pink: #f7b9c6;
-  --cream: #f2f4e3;
-  --mist: #b3cdba;
+  --forest-dark: #eff6ff;
+  --forest: #dbeafe;
+  --sage: #1d4ed8;
+  --gold: #b7791f;
+  --pink: #2563eb;
+  --cream: #172554;
+  --mist: #334155;
 
   --display-font: "Bagel Fat One", "Fredoka", "Trebuchet MS", system-ui, sans-serif;
   --body-font: "Nunito", "Segoe UI", system-ui, sans-serif;
@@ -47,7 +47,7 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid var(--gold);
+  outline: 3px solid #2563eb;
   outline-offset: 3px;
 }
 
@@ -59,8 +59,8 @@ a {
   place-items: center;
   padding: 24px 0;
   background:
-    radial-gradient(circle at 50% 42%, rgba(247, 216, 140, 0.22), transparent 24%),
-    linear-gradient(145deg, #071d16 0%, #123a2d 58%, #0c2a21 100%);
+    radial-gradient(circle at 50% 42%, rgba(37, 99, 235, 0.14), transparent 25%),
+    linear-gradient(145deg, #ffffff 0%, #eff6ff 48%, #dbeafe 100%);
   animation: opening-reveal 1.2s cubic-bezier(0.2, 0.75, 0.25, 1) both;
 }
 
@@ -70,20 +70,20 @@ a {
   position: absolute;
   width: 260px;
   height: 260px;
-  border: 1px solid rgba(231, 189, 99, 0.16);
+  border: 1px solid rgba(37, 99, 235, 0.22);
   border-radius: 50%;
 }
 
 .opening-page::before {
   left: -150px;
   top: -130px;
-  box-shadow: 0 0 70px rgba(231, 189, 99, 0.08);
+  box-shadow: 0 0 70px rgba(37, 99, 235, 0.12);
 }
 
 .opening-page::after {
   right: -150px;
   bottom: -130px;
-  box-shadow: 0 0 70px rgba(231, 189, 99, 0.08);
+  box-shadow: 0 0 70px rgba(37, 99, 235, 0.12);
 }
 
 .opening-wrap {
@@ -97,14 +97,122 @@ a {
   gap: 18px;
   padding: 36px 22px;
   text-align: center;
-  border: 1px solid rgba(231, 189, 99, 0.38);
+  border: 2px solid rgba(37, 99, 235, 0.18);
   border-radius: 50% 50% 28px 28px;
-  background: rgba(242, 244, 227, 0.035);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(239, 246, 255, 0.9));
   box-shadow:
-    0 30px 90px rgba(0, 0, 0, 0.28),
-    inset 0 0 60px rgba(231, 189, 99, 0.04);
+    0 30px 90px rgba(30, 64, 175, 0.16),
+    inset 0 0 60px rgba(37, 99, 235, 0.05);
   backdrop-filter: blur(4px);
   animation: opening-card 1.4s 0.25s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.gift-box {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 230px;
+  height: 205px;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  filter: drop-shadow(0 24px 20px rgba(30, 64, 175, 0.18));
+  animation: box-arrive 0.9s ease-out both, box-hide 0.7s 2.35s ease-in forwards;
+}
+
+.gift-base {
+  position: absolute;
+  left: 15px;
+  right: 15px;
+  bottom: 0;
+  height: 132px;
+  border: 3px solid #172554;
+  border-radius: 8px 8px 16px 16px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  box-shadow: inset 18px 0 rgba(255, 255, 255, 0.08);
+}
+
+.gift-ribbon {
+  position: absolute;
+  z-index: 3;
+  left: 96px;
+  bottom: 0;
+  width: 38px;
+  height: 132px;
+  background: linear-gradient(90deg, #b7791f, #f0c75e, #b7791f);
+  border-left: 2px solid rgba(23, 37, 84, 0.45);
+  border-right: 2px solid rgba(23, 37, 84, 0.45);
+}
+
+.gift-lid {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  top: 48px;
+  width: 230px;
+  height: 48px;
+  border: 3px solid #172554;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #60a5fa, #2563eb);
+  transform-origin: 12% 100%;
+  animation: lid-open 1.15s 1.05s cubic-bezier(0.2, 0.75, 0.25, 1) forwards;
+}
+
+.gift-lid::before {
+  content: "";
+  position: absolute;
+  left: 96px;
+  top: -3px;
+  width: 38px;
+  height: 48px;
+  background: linear-gradient(90deg, #b7791f, #f0c75e, #b7791f);
+  border-left: 2px solid rgba(23, 37, 84, 0.45);
+  border-right: 2px solid rgba(23, 37, 84, 0.45);
+}
+
+.gift-bow {
+  position: absolute;
+  z-index: 5;
+  top: -42px;
+  width: 58px;
+  height: 42px;
+  border: 6px solid #b7791f;
+  background: #f6d88a;
+}
+
+.gift-bow-left {
+  left: 59px;
+  border-radius: 70% 20% 70% 20%;
+  transform: rotate(28deg);
+}
+
+.gift-bow-right {
+  right: 59px;
+  border-radius: 20% 70% 20% 70%;
+  transform: rotate(-28deg);
+}
+
+.gift-bow-knot {
+  position: absolute;
+  z-index: 6;
+  left: 101px;
+  top: -25px;
+  width: 28px;
+  height: 28px;
+  border: 3px solid #172554;
+  border-radius: 50%;
+  background: #f0c75e;
+}
+
+.gift-content {
+  display: grid;
+  width: 100%;
+  place-items: center;
+  align-content: center;
+  gap: 18px;
+  opacity: 0;
+  transform: translateY(48px) scale(0.82);
+  animation: gift-reveal 1.15s 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .opening-kicker {
@@ -114,7 +222,7 @@ a {
   font-size: 0.78rem;
   font-weight: 800;
   opacity: 0;
-  animation: opening-rise 0.8s 1s ease-out forwards;
+  animation: opening-rise 0.8s 2.85s ease-out forwards;
 }
 
 .graduation-mark {
@@ -124,27 +232,30 @@ a {
   place-items: center;
   color: var(--gold);
   opacity: 0;
-  animation: opening-ring 0.9s 0.65s ease-out forwards;
+  animation: opening-ring 0.9s 2.55s ease-out forwards;
 }
 
 .graduation-mark svg {
   width: 100%;
   height: 100%;
   overflow: visible;
-  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.24));
+  filter: drop-shadow(0 12px 24px rgba(30, 64, 175, 0.22));
 }
 
 .opening-wrap h1 {
   max-width: 100%;
-  color: var(--cream);
+  color: transparent;
+  background: linear-gradient(135deg, #172554 8%, #2563eb 52%, #1d4ed8 92%);
+  background-clip: text;
+  -webkit-background-clip: text;
   font-size: clamp(4rem, 16vw, 8rem);
-  text-shadow: 0 10px 35px rgba(0, 0, 0, 0.24);
+  filter: drop-shadow(0 8px 18px rgba(37, 99, 235, 0.16));
 }
 
 .opening-wrap h1 span {
   display: block;
   opacity: 0;
-  animation: opening-name 1s 1.15s cubic-bezier(0.2, 0.75, 0.25, 1) forwards;
+  animation: opening-name 1s 2.95s cubic-bezier(0.2, 0.75, 0.25, 1) forwards;
 }
 
 .opening-date {
@@ -152,7 +263,28 @@ a {
   color: var(--gold);
   font-weight: 800;
   opacity: 0;
-  animation: opening-rise 0.8s 1.55s ease-out forwards;
+  animation: opening-rise 0.8s 3.35s ease-out forwards;
+}
+
+.opening-date::before,
+.opening-date::after {
+  content: "✦";
+  display: inline-block;
+  margin: 0 10px;
+  color: var(--pink);
+  animation: opening-spark 1.8s ease-in-out infinite;
+}
+
+.opening-date::after {
+  animation-delay: -0.9s;
+}
+
+.happy-graduation {
+  color: var(--gold);
+  font-size: clamp(1.05rem, 2.8vw, 1.25rem);
+  font-weight: 800;
+  opacity: 0;
+  animation: opening-rise 0.8s 3.45s ease-out forwards;
 }
 
 .graduation-message {
@@ -161,7 +293,7 @@ a {
   font-size: clamp(1rem, 2.5vw, 1.15rem);
   line-height: 1.75;
   opacity: 0;
-  animation: opening-rise 0.8s 1.7s ease-out forwards;
+  animation: opening-rise 0.8s 3.5s ease-out forwards;
 }
 
 .graduation-wish {
@@ -209,25 +341,54 @@ a {
   color: var(--pink);
   font-size: 22px;
   opacity: 0.75;
-  animation: opening-fall 9s linear infinite;
+  animation: opening-fall 9s 2.2s linear infinite;
 }
 
 .opening-petal-one {
   left: 8%;
   top: -40px;
-  animation-delay: -2s;
+  animation-delay: 2.2s;
 }
 
 .opening-petal-two {
   left: 78%;
   top: -60px;
-  animation-delay: -5s;
+  animation-delay: 3.1s;
 }
 
 .opening-petal-three {
   left: 61%;
   top: -30px;
-  animation-delay: -7s;
+  animation-delay: 3.8s;
+}
+
+.opening-petal-four {
+  left: 34%;
+  top: -55px;
+  color: var(--gold);
+  animation-delay: 4.2s;
+  animation-duration: 10.5s;
+}
+
+.opening-petal-five {
+  right: 8%;
+  top: -45px;
+  color: var(--pink);
+  animation-delay: 5s;
+  animation-duration: 11s;
+}
+
+.opening-petal-six {
+  left: 48%;
+  top: -70px;
+  color: var(--gold);
+  animation-delay: 4.7s;
+  animation-duration: 12s;
+}
+
+.graduation-wish {
+  opacity: 0;
+  animation: opening-rise 0.8s 3.75s ease-out forwards;
 }
 
 @keyframes opening-reveal {
@@ -236,6 +397,57 @@ a {
   }
   to {
     opacity: 1;
+  }
+}
+
+@keyframes box-arrive {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -35%) scale(0.45) rotate(-8deg);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.06) rotate(2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(0);
+  }
+}
+
+@keyframes lid-open {
+  0% {
+    transform: translateY(0) rotateX(0) rotateZ(0);
+  }
+  45% {
+    transform: translateY(-24px) rotateZ(-8deg);
+  }
+  100% {
+    transform: translateY(-72px) translateX(-12px) rotateZ(-24deg);
+  }
+}
+
+@keyframes box-hide {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -72%) scale(0.72);
+  }
+}
+
+@keyframes gift-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(48px) scale(0.82);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }
 
@@ -298,6 +510,12 @@ a {
   }
 }
 
+@keyframes opening-spark {
+  50% {
+    transform: scale(1.35) rotate(90deg);
+  }
+}
+
 @media (max-width: 480px) {
   .opening-wrap {
     gap: 14px;
@@ -321,8 +539,16 @@ a {
   .graduation-mark,
   .opening-wrap h1 span,
   .opening-date,
-  .graduation-message {
+  .happy-graduation,
+  .graduation-message,
+  .graduation-wish,
+  .gift-content {
     opacity: 1;
+    transform: none;
+  }
+
+  .gift-box {
+    display: none;
   }
 
   .opening-petal {
